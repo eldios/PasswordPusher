@@ -10,7 +10,7 @@ devise_for :users, skip: :registrations, format: false, controllers: {
   unlocks: "users/unlocks",
   confirmations: "users/confirmations",
   registrations: "users/registrations"
-}
+}.merge(Pwpush::Oidc.devise_controllers)
 
 devise_scope :user do
   get "first_run", to: "users/first_runs#new", as: :first_run

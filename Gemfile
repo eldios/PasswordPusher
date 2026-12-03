@@ -102,3 +102,7 @@ gem "overmind", "~> 2.5", group: :development
 gem "dotenv", "~> 3.2"
 
 gem "prometheus_exporter", "~> 2.3"
+
+# OpenID Connect sign-in (OIDC.md)
+gem "omniauth_openid_connect", "~> 0.8.2"
+gem "omniauth-rails_csrf_protection", "~> 2.0"

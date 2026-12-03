@@ -1,0 +1,6 @@
+# OpenID Connect sign-in is registered at boot, so the test suite enables it here.
+# Tests toggle the runtime behaviour through Settings.oidc.
+oidc:
+  issuer: https://idp.example.test
+  client_id: pwpush-test
+  redirect_uri: http://www.example.com/users/auth/oidc/callback

@@ -15,6 +15,7 @@ class Users::SessionsController < Devise::SessionsController
   # Sign-out is omitted: the header logout form is a Turbo submission, whose
   # format is turbo_stream rather than html.
   prepend_before_action :authenticate_with_two_factor, only: [:create]
+  prepend_before_action :reject_password_login_when_oidc_only, only: [:create]
   prepend_before_action :reject_when_logins_disabled, only: [:new, :create]
   prepend_before_action :reject_non_html_format, only: [:new, :create]
 
@@ -106,6 +107,10 @@ class Users::SessionsController < Devise::SessionsController
     return unless Settings.disable_logins
 
     head :not_found
+  end
+
+  def reject_password_login_when_oidc_only
+    head :not_found if Pwpush::Oidc.only?
   end
 
   # Format suffixes are not routed. This rejects Accept: application/json (and

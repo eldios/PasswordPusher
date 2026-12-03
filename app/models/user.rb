@@ -10,6 +10,7 @@ class User < ApplicationRecord
   # Settings.enable_user_account_emails is true (requires SMTP in config/settings.yml).
   devise_modules = [:database_authenticatable, :registerable, :rememberable, :validatable, :trackable, :timeoutable]
   devise_modules += [:confirmable, :lockable, :recoverable] if Settings.enable_user_account_emails
+  devise_modules << :omniauthable if Pwpush::Oidc.enabled?
   devise(*devise_modules)
 
   has_many :pushes, dependent: :destroy

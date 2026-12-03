@@ -12,6 +12,8 @@ class SessionStoreTest < ActiveSupport::TestCase
   test "session store uses secure options when secure_cookies is true" do
     # Set secure_cookies to true
     Settings.secure_cookies = true
+    # The test settings enable OIDC sign-in, which relaxes same_site (OidcSessionStoreTest).
+    Settings.oidc.issuer = nil
 
     # Reload the initializer to apply the new setting
     load Rails.root.join("config/initializers/session_store.rb")

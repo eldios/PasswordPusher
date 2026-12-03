@@ -52,6 +52,7 @@ module FirstRunBootCode
     # Check if first run is needed
     def needed?
       return false if User.any?
+      return false if Pwpush::Oidc.replaces_first_run?
 
       # Anonymous-only / no-account deployments (e.g. ephemeral containers): no admin user can be
       # created via first run when logins and signups are both disabled, so skip the flow.

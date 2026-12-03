@@ -1,0 +1,6 @@
+<%= button_to Pwpush::Oidc.button_label,
+      omniauth_authorize_path(resource_name, Pwpush::Oidc::PROVIDER),
+      method: :post,
+      data: { turbo: false },
+      form: { class: "mb-3" },
+      class: "w-100 btn btn-lg btn-primary" %>
